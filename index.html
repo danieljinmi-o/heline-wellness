@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heline Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, calm wellness brand, built from the Heline Figma frames (desktop 1280, iPhone 375)
+   IDEA: the design's blue, lavender and pink clouds, rebuilt as a live liquid gradient that flows around the pointer
+   PICTURE: the hero and closing gradient cards (WebGL), plus the four supplied photos
+   COLOUR and TYPE: white and #f5f8ff grounds, grey ink, blue #4a8bff action, lavender and pink accents; Inter
+   LAYOUT: centred 1058px cards, alternating feature rows, three step cards, single column under 760px */
+:root{color-scheme:light;--ink:#3c3d45;--soft:#76777f;--muted:#8a8b93;--blue:#4a8bff;--blue2:#3f7af3;--lav:#e3a2f1;--pink:#f39fd4;--tint:#f5f8ff;--ring:#e6e5fb;--line:#ececf2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:999px}
+.wrap{width:min(1058px,100% - 32px);margin-inline:auto}
+
+/* Nav */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #f0f0f4}
+.nav{height:52px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:500;letter-spacing:-.02em;color:#1d1d22}
+.logo svg{width:16px;height:18px}
+.logo sup{font-size:7px;margin-left:-3px}
+.links{display:flex;gap:32px;font-size:12px;color:var(--soft)}
+.links a{padding:8px 0;transition:color .2s}.links a:hover{color:#111}
+.pill-out{display:inline-flex;align-items:center;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:#222;background:#fff;transition:border-color .2s,box-shadow .2s}
+.pill-out:hover{border-color:#d6d9ef;box-shadow:0 4px 14px rgba(74,139,255,.12)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;border-radius:999px;font-size:15px;white-space:nowrap;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn-primary{background:linear-gradient(90deg,#5d9dff,var(--blue2));color:#fff;padding:0 6px 0 21px;box-shadow:0 6px 18px rgba(63,122,243,.25)}
+.btn-primary .ic{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--blue);transition:transform .3s}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(63,122,243,.35)}
+.btn-primary:hover .ic{transform:translateX(3px)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--soft);padding:0 18px}
+.btn-ghost:hover{border-color:#d6d9ef;box-shadow:0 6px 16px rgba(120,120,180,.1)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-sm{height:40px;font-size:15px;padding:0 17px}
+
+/* Liquid gradient card */
+.liquid{position:relative;border-radius:20px;overflow:hidden;isolation:isolate;background:
+  radial-gradient(40% 50% at 8% 15%,#d8e3ff 0,transparent 70%),
+  radial-gradient(40% 55% at 5% 85%,#f1d2f6 0,transparent 70%),
+  radial-gradient(35% 45% at 95% 10%,#f6d2f0 0,transparent 70%),
+  radial-gradient(35% 55% at 97% 70%,#d8e3ff 0,transparent 70%),#fff}
+.liquid canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+
+/* Hero */
+.hero{padding-top:10px}
+.hero .liquid{text-align:center;padding:56px 24px 0;height:477px}
+.hero h1{font-size:clamp(28px,3vw,34px);line-height:1.18;font-weight:500;color:#76777f;margin:0 0 14px;letter-spacing:-.01em}
+.c1{color:var(--lav)}.c2{color:var(--pink)}.c3{color:#e2a6f4}
+.hero p.lead{font-size:16px;line-height:1.4;color:var(--soft);max-width:450px;margin:0 auto 16px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tags{font-size:12px;color:var(--soft);margin:20px 0 0}
+.frame{position:relative;width:min(668px,100%);margin:-180px auto 0;padding:9px;border-radius:38px;background:linear-gradient(180deg,#eef0ff,#e3e4fb);box-shadow:0 18px 40px rgba(110,110,190,.18)}
+.frame img{width:100%;aspect-ratio:650/327;object-fit:cover;object-position:center 42%;border-radius:30px}
+
+/* Feature rows */
+.row{padding:50px 0}
+.row.tint{background:var(--tint)}
+.row .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;width:min(640px,100% - 32px);gap:24px}
+.eyebrow{color:#7b97f2;font-size:12px;margin:0 0 8px}
+.row h2{font-size:clamp(26px,2.6vw,28px);line-height:1.12;font-weight:400;margin:0 0 8px;color:var(--ink);letter-spacing:-.005em}
+.row p{font-size:14px;line-height:1.3;color:var(--soft);margin:0 0 10px;max-width:300px}
+.orb{position:relative;justify-self:center;width:208px;aspect-ratio:1}
+.orb::before{content:"";position:absolute;inset:-70px;border-radius:50%;z-index:0;filter:blur(18px);background:
+  radial-gradient(45% 45% at 70% 25%,rgba(184,200,255,.75),transparent 70%),
+  radial-gradient(45% 45% at 28% 78%,rgba(230,150,240,.75),transparent 70%)}
+.orb::before{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.orb:hover::before{transform:scale(.55);opacity:.35}
+.orb.flip::before{background:radial-gradient(45% 45% at 70% 25%,rgba(184,200,255,.75),transparent 70%),radial-gradient(45% 45% at 25% 70%,rgba(230,150,240,.8),transparent 70%)}
+.orb img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:50%;border:9px solid var(--ring);box-shadow:0 10px 30px rgba(120,110,200,.18);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.orb:hover img{transform:scale(1.03)}
+.orb.right{justify-self:end}.orb.left{justify-self:start;order:-1}
+
+/* Steps */
+.steps{padding:110px 0 60px;text-align:center}
+.steps h2{font-size:clamp(26px,2.6vw,28px);font-weight:400;margin:0 0 30px}
+.grid3{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(802px,100% - 32px);margin-inline:auto;text-align:left}
+.grid3::before{content:"";position:absolute;left:12%;right:12%;top:20%;bottom:-30%;z-index:-1;border-radius:50%;filter:blur(30px);background:radial-gradient(50% 50% at 50% 50%,rgba(205,190,250,.6),transparent 70%),radial-gradient(40% 50% at 30% 70%,rgba(240,190,240,.4),transparent 70%)}
+.step{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:8px;padding:19px 9px 19px;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(120,110,200,.12)}
+.num{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-weight:600;font-size:17px;color:#2b3550;margin-bottom:12px}
+.step h3{font-size:17px;font-weight:500;color:#55565e;margin:0 0 8px}
+.step p{font-size:15px;line-height:1.4;color:var(--soft);margin:0}
+
+/* Closing CTA */
+.close{padding:90px 0 40px}
+.close .liquid{width:min(923px,100%);margin-inline:auto;text-align:center;padding:138px 24px 96px}
+.close h2{font-size:clamp(28px,3vw,34px);line-height:1.18;font-weight:400;color:#64656d;margin:0 0 14px}
+.close p{font-size:15px;line-height:1.4;color:var(--soft);max-width:480px;margin:0 auto 8px}
+.close .copy{font-size:13px;color:#5c5d66;margin:56px auto 0}
+
+/* Mobile */
+@media (max-width:860px){.links{display:none}}
+@media (max-width:760px){
+  .nav{height:46px}
+  .hero{padding-top:16px}
+  .hero .liquid{border-radius:0 0 0 0;height:auto;padding:50px 24px 240px;margin-inline:-16px}
+  .hero h1{font-size:20px;line-height:1.25;max-width:280px;margin-inline:auto;margin-bottom:10px}
+  .hero p.lead{font-size:14px;max-width:300px;margin-bottom:24px}
+  .ctas{flex-direction:column;gap:10px}
+  .ctas .btn{width:100%;height:44px;justify-content:center;position:relative;font-size:15px}
+  .ctas .btn-primary .ic{position:absolute;right:6px}
+  .tags{display:none}
+  .frame{margin-top:-208px;padding:4px;border-radius:20px}
+  .frame img{border-radius:16px;aspect-ratio:331/166}
+  .row{padding:24px 0 40px}
+  .row .wrap{grid-template-columns:1fr;gap:50px}
+  .row h2{font-size:24px}
+  .row p{font-size:14px;max-width:none}
+  .row .btn-sm{width:100%}
+  .orb,.orb.right,.orb.left{justify-self:center;order:0;width:208px}
+  .steps{padding:70px 0 40px}
+  .grid3{grid-template-columns:1fr;gap:10px}
+  .close{padding:40px 0 24px}
+  .close .liquid{padding:80px 20px 60px}
+  .close h2{font-size:24px}
+  .close p{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Heline home">
+      <svg viewBox="0 0 16 18" fill="none" stroke="#5b8df0" stroke-width="1.4" stroke-linecap="round"><path d="M2 1.5v9.5a3 3 0 0 0 6 0V7.5M14 16.5V7a3 3 0 0 0-6 0v3.5"/></svg>
+      Heline<sup>®</sup>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#top">Home</a><a href="#features">Features</a><a href="#steps">Compare</a><a href="#steps">Reviews</a><a href="#close">FAQs</a>
+    </nav>
+    <a class="pill-out" href="#close">Start your Journey</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="liquid" data-liquid>
+      <canvas aria-hidden="true"></canvas>
+      <h1>Where <span class="c1">Healing</span> Meets <span class="c2">Mindfulness</span>.<br>Where You Become <span class="c3">Whole</span> Again.</h1>
+      <p class="lead">Transform your wellbeing through guided therapy, reflection, and self-care.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#close">Start Your Journey <span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg></span></a>
+        <a class="btn btn-ghost" href="#steps">Book a Session <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="3.5" width="13" height="12" rx="2"/><path d="M2.5 7h13M6 2v3M12 2v3M5.5 9.5h1M8.5 9.5h1M11.5 9.5h1M5.5 12h1M8.5 12h1M11.5 12h1" stroke-linecap="round"/></svg></a>
+      </div>
+      <p class="tags">Therapy · Mindfulness · Emotional Wellness</p>
+    </div>
+    <div class="frame"><img src="img/hero.jpg" alt="Person in a scarf looking calmly across an autumn garden" width="1297" height="973"></div>
+  </section>
+
+  <div id="features">
+    <section class="row tint" style="margin-top:46px">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">What We Do</p>
+          <h2>Guiding You<br>Toward Inner Peace.</h2>
+          <p>We combine evidence-based therapy, meditation tools, and community support to help you nurture a calmer, healthier mind.</p>
+          <a class="btn btn-ghost btn-sm" href="#steps">Get started</a>
+        </div>
+        <div class="orb right"><img src="img/calm.jpg" alt="Woman with a blue headwrap, eyes closed, smiling peacefully" loading="lazy" width="600" height="600"></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Benefit</p>
+          <h2>Personalized Support</h2>
+          <p>Whether you’re managing stress, anxiety, or burnout, our licensed therapists and wellness guides design sessions tailored to your needs.</p>
+          <a class="btn btn-ghost btn-sm" href="#close">Book a Session <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="3.5" width="13" height="12" rx="2"/><path d="M2.5 7h13M6 2v3M12 2v3M5.5 9.5h1M8.5 9.5h1M11.5 9.5h1M5.5 12h1M8.5 12h1M11.5 12h1" stroke-linecap="round"/></svg></a>
+        </div>
+        <div class="orb left flip"><img src="img/support.jpg" alt="Therapist giving a young patient a high five" loading="lazy" width="600" height="400"></div>
+      </div>
+    </section>
+
+    <section class="row tint">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Benefit</p>
+          <h2>Scientifically Mindful</h2>
+          <p>Our approach blends clinical psychology with mindful living, helping you grow emotional awareness and lasting peace of mind.</p>
+          <a class="btn btn-ghost btn-sm" href="#steps">Learn our approach</a>
+        </div>
+        <div class="orb right"><img src="img/science.jpg" alt="Researchers in lab coats discussing work at a glass board" loading="lazy" width="600" height="400"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="steps" id="steps">
+    <p class="eyebrow">How it works</p>
+    <h2>In Three Simple Steps</h2>
+    <div class="grid3">
+      <article class="step"><div class="num">1</div><h3>Connect with a therapist</h3><p>Tell us what you’re facing &amp; we’ll match you with a specialist who fits your goals.</p></article>
+      <article class="step"><div class="num">2</div><h3>Begin your sessions</h3><p>Online or in-studio, start your personalized wellness journey at your own pace.</p></article>
+      <article class="step"><div class="num">3</div><h3>Grow and reflect</h3><p>Track your mood, progress, and mindfulness habits as you build emotional balance.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap close" id="close">
+    <div class="liquid" data-liquid>
+      <canvas aria-hidden="true"></canvas>
+      <h2>You Deserve <span class="c1">Peace</span>, <span class="c1">Healing</span>,<br>&amp; A <span class="c2">Place to Breathe</span></h2>
+      <p>We’re here to help you slow down, release the weight you’ve been carrying, and rediscover yourself.</p>
+      <a class="btn btn-primary" href="#top">Start Your Journey <span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg></span></a>
+      <p class="copy">© 2026 Heline Wellness. All rights reserved.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+  // Liquid gradient: soft colour clouds drift, and follow the pointer like liquid on hover
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FRAG = `precision highp float;
+  uniform vec2 uRes;uniform float uT,uH;uniform vec2 uM1,uM2,uM3,uV;
+  vec3 hash3(vec2 p){return fract(sin(vec3(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9))))*43758.5453);}
+  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    float a=hash3(i).x,b=hash3(i+vec2(1,0)).x,c=hash3(i+vec2(0,1)).x,d=hash3(i+vec2(1,1)).x;
+    return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+  float blob(vec2 p,vec2 c,float r){vec2 d=p-c;return exp(-dot(d,d)/(r*r));}
+  void main(){
+    float ar=uRes.x/uRes.y;
+    vec2 uv=gl_FragCoord.xy/uRes;uv.y=1.-uv.y;
+    vec2 p=vec2(uv.x*ar,uv.y);
+    vec2 m1=vec2(uM1.x*ar,uM1.y),m2=vec2(uM2.x*ar,uM2.y),m3=vec2(uM3.x*ar,uM3.y);
+    // slow flowing warp
+    float t=uT*.06;
+    p+=.06*vec2(noise(p*1.6+t)-.5,noise(p*1.6-t+7.)-.5);
+    // liquid swirl and push around the pointer
+    vec2 d=p-m1;float f=exp(-dot(d,d)*5.)*uH;
+    float a=f*1.8;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));
+    p=m1+R*d-uV*vec2(ar,1.)*f*2.2;
+    p+=f*.05*vec2(noise(p*6.+uT*.5)-.5,noise(p*6.-uT*.5)-.5);
+    vec3 col=vec3(1.);
+    vec3 blue=vec3(.835,.882,1.),pink=vec3(.945,.80,.965),rose=vec3(.965,.80,.93),lav=vec3(.87,.79,.97);
+    float s=sin(uT*.15),c=cos(uT*.12);
+    col=mix(col,blue,blob(p,vec2(.05+.03*s,.12),.42)*.95);
+    col=mix(col,pink,blob(p,vec2(.06,.92+.03*c),.45)*.9);
+    col=mix(col,rose,blob(p,vec2(ar-.05,.08+.03*c),.40)*.85);
+    col=mix(col,blue,blob(p,vec2(ar-.02,.66+.04*s),.45)*.95);
+    col=mix(col,lav,blob(p,vec2(ar*.5+.15*s,1.12),.35)*.8);
+    // colour trails that follow the pointer with lag
+    col=mix(col,lav,blob(p,m3,.27)*uH*.9);
+    col=mix(col,blue,blob(p,m2,.21)*uH*.9);
+    col=mix(col,rose,blob(p,m1,.15)*uH*.85);
+    // fine grain like the design
+    col+= (hash3(gl_FragCoord.xy+fract(uT)).x-.5)*.018;
+    gl_FragColor=vec4(col,1.);
+  }`;
+
+  const lerp=(a,b,k)=>a+(b-a)*k;
+  document.querySelectorAll('[data-liquid]').forEach(card=>{
+    const cv=card.querySelector('canvas');
+    const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false,alpha:false});
+    if(!gl){cv.remove();return}
+    const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return}
+    gl.useProgram(pr);
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U={};['uRes','uT','uH','uM1','uM2','uM3','uV'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+
+    const st={tx:.5,ty:.5,m1:[.5,.5],m2:[.5,.5],m3:[.5,.5],v:[0,0],h:0,ht:0,vis:false,raf:0,t0:performance.now()};
+    const size=()=>{const r=Math.min(devicePixelRatio||1,1.5),w=card.clientWidth,h=card.clientHeight;cv.width=Math.max(1,w*r*.75|0);cv.height=Math.max(1,h*r*.75|0);gl.viewport(0,0,cv.width,cv.height)};
+    const ro=new ResizeObserver(()=>{size();if(!st.raf)draw()});ro.observe(card);
+
+    const move=e=>{const r=card.getBoundingClientRect();st.tx=(e.clientX-r.left)/r.width;st.ty=(e.clientY-r.top)/r.height;st.ht=1};
+    if(!reduce){
+      card.addEventListener('pointerenter',e=>{move(e);st.m1=[st.tx,st.ty];st.m2=[st.tx,st.ty];st.m3=[st.tx,st.ty]});
+      card.addEventListener('pointermove',move);
+      card.addEventListener('pointerleave',()=>{st.ht=0});
+    }
+
+    function draw(){
+      const t=reduce?8:(performance.now()-st.t0)/1000;
+      const p1=st.m1.slice();
+      st.m1=[lerp(st.m1[0],st.tx,.14),lerp(st.m1[1],st.ty,.14)];
+      st.m2=[lerp(st.m2[0],st.m1[0],.08),lerp(st.m2[1],st.m1[1],.08)];
+      st.m3=[lerp(st.m3[0],st.m2[0],.05),lerp(st.m3[1],st.m2[1],.05)];
+      st.v=[lerp(st.v[0],st.m1[0]-p1[0],.2),lerp(st.v[1],st.m1[1]-p1[1],.2)];
+      st.h=lerp(st.h,st.ht,.05);
+      gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uT,t);gl.uniform1f(U.uH,st.h);
+      gl.uniform2f(U.uM1,st.m1[0],st.m1[1]);gl.uniform2f(U.uM2,st.m2[0],st.m2[1]);gl.uniform2f(U.uM3,st.m3[0],st.m3[1]);
+      gl.uniform2f(U.uV,st.v[0],st.v[1]);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+    function loop(){draw();st.raf=st.vis&&!reduce?requestAnimationFrame(loop):0}
+    const io=new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;if(st.vis&&!st.raf)loop()});io.observe(card);
+    size();draw();
+  });
+}
+</script>
+</body>
+</html>
