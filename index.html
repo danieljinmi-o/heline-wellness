@@ -35,8 +35,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;border-radius:999px;font-size:15px;white-space:nowrap;transition:transform .2s,box-shadow .2s,border-color .2s}
-.btn-primary{background:linear-gradient(90deg,#5d9dff,var(--blue2));color:#fff;padding:0 6px 0 21px;box-shadow:0 6px 18px rgba(63,122,243,.25)}
-.btn-primary .ic{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--blue);transition:transform .3s}
+.btn-primary{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#5d9dff,var(--blue2));color:#fff;padding:0 6px 0 21px;box-shadow:0 6px 18px rgba(63,122,243,.25);transition:transform .2s,box-shadow .2s,color .35s ease .05s}
+.btn-primary::before{content:"";position:absolute;z-index:-1;right:6px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:#fff;transform:scale(1);transition:transform .55s cubic-bezier(.65,0,.35,1)}
+.btn-primary:hover,.btn-primary:focus-visible{color:var(--blue2)}
+.btn-primary:hover::before,.btn-primary:focus-visible::before{transform:scale(24)}
+.btn-primary .ic{width:32px;height:32px;border-radius:50%;background:transparent;display:grid;place-items:center;color:var(--blue);transition:transform .3s}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(63,122,243,.35)}
 .btn-primary:hover .ic{transform:translateX(3px)}
 .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--soft);padding:0 18px}
@@ -71,12 +74,6 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
 .row h2{font-size:clamp(26px,2.6vw,28px);line-height:1.12;font-weight:400;margin:0 0 8px;color:var(--ink);letter-spacing:-.005em}
 .row p{font-size:14px;line-height:1.3;color:var(--soft);margin:0 0 10px;max-width:300px}
 .orb{position:relative;justify-self:center;width:208px;aspect-ratio:1}
-.orb::before{content:"";position:absolute;inset:-70px;border-radius:50%;z-index:0;filter:blur(18px);background:
-  radial-gradient(45% 45% at 70% 25%,rgba(184,200,255,.75),transparent 70%),
-  radial-gradient(45% 45% at 28% 78%,rgba(230,150,240,.75),transparent 70%)}
-.orb::before{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
-.orb:hover::before{transform:scale(.55);opacity:.35}
-.orb.flip::before{background:radial-gradient(45% 45% at 70% 25%,rgba(184,200,255,.75),transparent 70%),radial-gradient(45% 45% at 25% 70%,rgba(230,150,240,.8),transparent 70%)}
 .orb img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:50%;border:9px solid var(--ring);box-shadow:0 10px 30px rgba(120,110,200,.18);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .orb:hover img{transform:scale(1.03)}
 .orb.right{justify-self:end}.orb.left{justify-self:start;order:-1}
@@ -104,6 +101,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
 @media (max-width:760px){
   .nav{height:46px}
   .hero{padding-top:16px}
+  .liquid{background:radial-gradient(30% 30% at 0 0,#d8e3ff 0,transparent 100%),radial-gradient(30% 30% at 0 100%,#f1d2f6 0,transparent 100%),radial-gradient(30% 30% at 100% 0,#f6d2f0 0,transparent 100%),radial-gradient(30% 30% at 100% 100%,#d8e3ff 0,transparent 100%),#fff}
   .hero .liquid{border-radius:0 0 0 0;height:auto;padding:50px 24px 240px;margin-inline:-16px}
   .hero h1{font-size:20px;line-height:1.25;max-width:280px;margin-inline:auto;margin-bottom:10px}
   .hero p.lead{font-size:14px;max-width:300px;margin-bottom:24px}
@@ -126,8 +124,12 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
   .close h2{font-size:24px}
   .close p{font-size:14px}
 }
+/* Fade in on scroll */
+.anim .fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.anim .fade.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 </head>
 <body>
 
@@ -146,7 +148,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
 
 <main id="top">
   <section class="wrap hero">
-    <div class="liquid" data-liquid>
+    <div class="liquid" data-liquid data-cy=".36">
       <canvas aria-hidden="true"></canvas>
       <h1>Where <span class="c1">Healing</span> Meets <span class="c2">Mindfulness</span>.<br>Where You Become <span class="c3">Whole</span> Again.</h1>
       <p class="lead">Transform your wellbeing through guided therapy, reflection, and self-care.</p>
@@ -208,7 +210,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
   </section>
 
   <section class="wrap close" id="close">
-    <div class="liquid" data-liquid>
+    <div class="liquid" data-liquid data-cy=".5">
       <canvas aria-hidden="true"></canvas>
       <h2>You Deserve <span class="c1">Peace</span>, <span class="c1">Healing</span>,<br>&amp; A <span class="c2">Place to Breathe</span></h2>
       <p>We’re here to help you slow down, release the weight you’ve been carrying, and rediscover yourself.</p>
@@ -220,11 +222,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
 
 <script>
 {
-  // Liquid gradient: soft colour clouds drift, and follow the pointer like liquid on hover
+  // Liquid gradient: soft colour clouds animate into view, then drift slowly
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FRAG = `precision highp float;
-  uniform vec2 uRes;uniform float uT,uH;uniform vec2 uM1,uM2,uM3,uV;
+  uniform vec2 uRes;uniform float uT,uH,uCy,uIn;uniform vec2 uM1,uM2,uM3,uV;
   vec3 hash3(vec2 p){return fract(sin(vec3(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9))))*43758.5453);}
   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     float a=hash3(i).x,b=hash3(i+vec2(1,0)).x,c=hash3(i+vec2(0,1)).x,d=hash3(i+vec2(1,1)).x;
@@ -240,21 +242,28 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
     p+=.06*vec2(noise(p*1.6+t)-.5,noise(p*1.6-t+7.)-.5);
     // liquid swirl and push around the pointer
     vec2 d=p-m1;float f=exp(-dot(d,d)*5.)*uH;
-    float a=f*1.8;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));
-    p=m1+R*d-uV*vec2(ar,1.)*f*2.2;
-    p+=f*.05*vec2(noise(p*6.+uT*.5)-.5,noise(p*6.-uT*.5)-.5);
+    float a=f*1.0;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));
+    p=m1+R*d-uV*vec2(ar,1.)*f*1.2;
+    p+=f*.025*vec2(noise(p*6.+uT*.5)-.5,noise(p*6.-uT*.5)-.5);
     vec3 col=vec3(1.);
     vec3 blue=vec3(.835,.882,1.),pink=vec3(.945,.80,.965),rose=vec3(.965,.80,.93),lav=vec3(.87,.79,.97);
     float s=sin(uT*.15),c=cos(uT*.12);
-    col=mix(col,blue,blob(p,vec2(.05+.03*s,.12),.42)*.95);
-    col=mix(col,pink,blob(p,vec2(.06,.92+.03*c),.45)*.9);
-    col=mix(col,rose,blob(p,vec2(ar-.05,.08+.03*c),.40)*.85);
-    col=mix(col,blue,blob(p,vec2(ar-.02,.66+.04*s),.45)*.95);
-    col=mix(col,lav,blob(p,vec2(ar*.5+.15*s,1.12),.35)*.8);
+    // reveal: clouds grow and fade in from white when the card enters view
+    float g=mix(.45,1.,uIn);
+    col=mix(col,blue,blob(p,vec2(.05+.03*s,.12),.42*g)*.95*uIn);
+    col=mix(col,pink,blob(p,vec2(.06,.92+.03*c),.45*g)*.9*uIn);
+    col=mix(col,rose,blob(p,vec2(ar-.05,.08+.03*c),.40*g)*.85*uIn);
+    col=mix(col,blue,blob(p,vec2(ar-.02,.66+.04*s),.45*g)*.95*uIn);
+    col=mix(col,lav,blob(p,vec2(ar*.5+.15*s,1.12),.35*g)*.8*uIn);
     // colour trails that follow the pointer with lag
-    col=mix(col,lav,blob(p,m3,.27)*uH*.9);
-    col=mix(col,blue,blob(p,m2,.21)*uH*.9);
-    col=mix(col,rose,blob(p,m1,.15)*uH*.85);
+    col=mix(col,lav,blob(p,m3,.22)*uH*.5);
+    col=mix(col,blue,blob(p,m2,.17)*uH*.45);
+    col=mix(col,rose,blob(p,m1,.12)*uH*.4);
+    // narrow screens: keep a soft white centre behind the text
+    float narrow=smoothstep(1.5,.95,ar);
+    vec2 q=vec2((uv.x-.5)/.56,(uv.y-uCy)/.48);
+    float clear=1.-smoothstep(.7,1.15,length(q));
+    col=mix(col,vec3(1.),clear*narrow*.97);
     // fine grain like the design
     col+= (hash3(gl_FragCoord.xy+fract(uT)).x-.5)*.018;
     gl_FragColor=vec4(col,1.);
@@ -271,18 +280,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
     gl.useProgram(pr);
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    const U={};['uRes','uT','uH','uM1','uM2','uM3','uV'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+    const U={};['uRes','uT','uH','uM1','uM2','uM3','uV','uCy','uIn'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 
-    const st={tx:.5,ty:.5,m1:[.5,.5],m2:[.5,.5],m3:[.5,.5],v:[0,0],h:0,ht:0,vis:false,raf:0,t0:performance.now()};
+    const cy=parseFloat(card.dataset.cy||'.5');
+    const st={in0:null,tx:.5,ty:.5,m1:[.5,.5],m2:[.5,.5],m3:[.5,.5],v:[0,0],h:0,ht:0,vis:false,raf:0,t0:performance.now()};
     const size=()=>{const r=Math.min(devicePixelRatio||1,1.5),w=card.clientWidth,h=card.clientHeight;cv.width=Math.max(1,w*r*.75|0);cv.height=Math.max(1,h*r*.75|0);gl.viewport(0,0,cv.width,cv.height)};
     const ro=new ResizeObserver(()=>{size();if(!st.raf)draw()});ro.observe(card);
 
-    const move=e=>{const r=card.getBoundingClientRect();st.tx=(e.clientX-r.left)/r.width;st.ty=(e.clientY-r.top)/r.height;st.ht=1};
-    if(!reduce){
-      card.addEventListener('pointerenter',e=>{move(e);st.m1=[st.tx,st.ty];st.m2=[st.tx,st.ty];st.m3=[st.tx,st.ty]});
-      card.addEventListener('pointermove',move);
-      card.addEventListener('pointerleave',()=>{st.ht=0});
-    }
 
     function draw(){
       const t=reduce?8:(performance.now()-st.t0)/1000;
@@ -292,15 +296,24 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdro
       st.m3=[lerp(st.m3[0],st.m2[0],.05),lerp(st.m3[1],st.m2[1],.05)];
       st.v=[lerp(st.v[0],st.m1[0]-p1[0],.2),lerp(st.v[1],st.m1[1]-p1[1],.2)];
       st.h=lerp(st.h,st.ht,.05);
-      gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uT,t);gl.uniform1f(U.uH,st.h);
+      gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uT,t);gl.uniform1f(U.uH,st.h);gl.uniform1f(U.uCy,cy);
+      const k=reduce?1:st.in0==null?0:Math.min(1,(performance.now()-st.in0)/2200);gl.uniform1f(U.uIn,1-Math.pow(1-k,3));
       gl.uniform2f(U.uM1,st.m1[0],st.m1[1]);gl.uniform2f(U.uM2,st.m2[0],st.m2[1]);gl.uniform2f(U.uM3,st.m3[0],st.m3[1]);
       gl.uniform2f(U.uV,st.v[0],st.v[1]);
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     }
     function loop(){draw();st.raf=st.vis&&!reduce?requestAnimationFrame(loop):0}
-    const io=new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;if(st.vis&&!st.raf)loop()});io.observe(card);
+    const io=new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;if(st.vis&&st.in0==null)st.in0=performance.now();if(st.vis&&!st.raf)loop()});io.observe(card);
     size();draw();
   });
+  // Fade in on scroll, staggered within each group
+  const groups=['.hero h1, .hero .lead, .hero .ctas, .hero .tags','.frame','#features .row:nth-of-type(1) .wrap > *','#features .row:nth-of-type(2) .wrap > *','#features .row:nth-of-type(3) .wrap > *','.steps .eyebrow, .steps h2','.step','.close h2, .close p:not(.copy), .close .btn, .close .copy'];
+  const targets=[];
+  groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('fade');el.style.setProperty('--d',(i*0.12)+'s');targets.push(el)}));
+  if(document.documentElement.classList.contains('anim')){
+    const fio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');fio.unobserve(en.target)}}),{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+    targets.forEach(el=>{fio.observe(el);el.addEventListener('transitionend',e=>{if(e.target===el&&el.classList.contains('in')&&e.propertyName==='opacity'){el.classList.remove('fade','in');el.style.removeProperty('--d')}})});
+  }
 }
 </script>
 </body>
